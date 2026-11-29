@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk / Daftar - FROST WEARLY</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #5BA8E5 0%, #3E92D6 45%, #247AC2 100%);
+      color: #0F2537;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 28px 36px;
+    }
+
+    .topbar-frame {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      color: rgba(15, 37, 55, 0.75);
+      margin-bottom: 18px;
+    }
+
+    .frame-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #0F2537;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .auth-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 18px 40px rgba(15, 37, 55, 0.2);
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 20px;
+    }
+
+    .brand-fw {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: #111827;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #0F2537;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #64748B;
+      margin-top: 2px;
+    }
+
+    .form-heading {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0F2537;
+      margin-bottom: 4px;
+    }
+
+    .form-desc {
+      font-size: 11.5px;
+      color: #64748B;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: bold;
+      color: #1E293B;
+      margin-bottom: 5px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-control {
+      width: 100%;
+      height: 36px;
+      padding: 0 36px 0 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: #0F2537;
+      background: #FFFFFF;
+    }
+
+    .input-control.no-icon {
+      padding-right: 11px;
+    }
+
+    .input-control::placeholder {
+      color: #94A3B8;
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: #2563EB;
+    }
+
+    .toggle-eye {
+      position: absolute;
+      right: 9px;
+      background: none;
+      border: none;
+      color: #64748B;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+
+    .toggle-eye:hover {
+      color: #0F2537;
+    }
+
+    .login-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #334155;
+      margin: 10px 0 14px;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      accent-color: #111827;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .link-muted {
+      color: #475569;
+      text-decoration: underline;
+      font-size: 11px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .terms-row {
+      margin: 10px 0 14px;
+    }
+
+    .terms-row a {
+      color: #1D4ED8;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .btn-submit {
+      width: 100%;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: #1B2230;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-submit:hover {
+      background: #2C364A;
+    }
+
+    .switch-text {
+      text-align: center;
+      font-size: 11px;
+      color: #64748B;
+      margin-top: 12px;
+    }
+
+    .switch-link {
+      color: #0F2537;
+      font-weight: bold;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .client-note {
+      margin-top: 14px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 7px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 10.5px;
+      color: #64748B;
+      line-height: 1.45;
+    }
+
+    .client-note svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: #64748B;
+      margin-top: 1px;
+    }
+
+    .alert-box {
+      font-size: 11px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      display: none;
+      line-height: 1.4;
+    }
+
+    .alert-error {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+    }
+
+    .alert-success {
+      background: #DCFCE7;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar-frame">
+    <span>FROST WEARLY</span>
+    <span class="frame-badge">Desktop (1440px)</span>
+  </div>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand-header">
+        <div class="brand-fw">FW</div>
+        <div>
+          <div class="brand-title">FROST WEARLY</div>
+          <div class="brand-sub">Sistem E-Commerce &amp; Pelanggan</div>
+        </div>
+      </div>
+
+      <div id="alert-box" class="alert-box"></div>
+
+      <!-- VIEW LOGIN -->
+      <div id="view-login">
+        <h1 class="form-heading">Masuk ke Akun Anda</h1>
+        <p class="form-desc">Silakan masukkan detail akun e-commerce Anda</p>
+
+        <form id="form-login" onsubmit="handleLogin(event)">
+          <div class="field-group">
+            <label class="field-label" for="login-identifier">Email atau Username</label>
+            <div class="input-wrap">
+              <input type="text" id="login-identifier" class="input-control no-icon" placeholder="Contoh: budi@email.com atau budi.santoso" required>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="login-password">Password</label>
+            <div class="input-wrap">
+              <input type="password" id="login-password" class="input-control" placeholder="Masukkan password" required>
+              <button type="button" class="toggle-eye" onclick="togglePass('login-password')" aria-label="Tampilkan atau sembunyikan password">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="login-meta">
+            <label class="check-row">
+              <input type="checkbox" id="ingat-saya" checked>
+              <span>Ingat saya di perangkat ini</span>
+            </label>
+            <button type="button" class="link-muted" onclick="handleLupaPassword()">Lupa Password?</button>
+          </div>
+
+          <button type="submit" class="btn-submit">Masuk Sekarang</button>
+        </form>
+
+        <p class="switch-text">
+          Belum punya akun toko?
+          <button type="button" class="switch-link" onclick="switchView('register')">Daftar Akun Baru</button>
+        </p>
+
+        <div class="client-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>[Anotasi Klien] Link 'Daftar Akun Baru' akan langsung mengarahkan pengunjung ke halaman pendaftaran di samping.</span>
+        </div>
+      </div>
+
+      <!-- VIEW REGISTER -->
+      <div id="view-register" class="hidden">
+        <h1 class="form-heading">Registrasi Akun Baru</h1>
+        <p class="form-desc">Lengkapi formulir di bawah ini untuk mulai berbelanja</p>
+
+        <form id="form-register" onsubmit="handleRegister(event)">
+          <div class="field-group">
+            <label class="field-label" for="reg-nama">Nama Lengkap</label>
+            <div class="input-wrap">
+              <input type="text" id="reg-nama" class="input-control no-icon" placeholder="Masukkan nama lengkap Anda" required>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reg-email">Alamat Email</label>
+            <div class="input-wrap">
+              <input type="email" id="reg-email" class="input-control no-icon" placeholder="Contoh: budi.santoso@email.com" required>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reg-telepon">Nomor Telepon</label>
+            <div class="input-wrap">
+              <input type="tel" id="reg-telepon" class="input-control no-icon" placeholder="Contoh: 081234567890" required>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reg-password">Password Baru</label>
+            <div class="input-wrap">
+              <input type="password" id="reg-password" class="input-control" placeholder="Min. 8 karakter kombinasi" minlength="8" required>
+              <button type="button" class="toggle-eye" onclick="togglePass('reg-password')" aria-label="Tampilkan atau sembunyikan password baru">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reg-konfirmasi">Konfirmasi Password Baru</label>
+            <div class="input-wrap">
+              <input type="password" id="reg-konfirmasi" class="input-control" placeholder="Ulangi password di atas" minlength="8" required>
+              <button type="button" class="toggle-eye" onclick="togglePass('reg-konfirmasi')" aria-label="Tampilkan atau sembunyikan konfirmasi password">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="terms-row">
+            <label class="check-row">
+              <input type="checkbox" id="setuju-sk" required>
+              <span>Saya menyetujui <a href="member/tentang-kami.html" onclick="event.preventDefault(); showAlert('Syarat & Ketentuan serta Kebijakan Privasi berlaku untuk pelanggan Frost Wearly.', 'success');">Syarat &amp; Ketentuan</a> serta <a href="member/tentang-kami.html" onclick="event.preventDefault(); showAlert('Data profil disimpan di browser lokal untuk keperluan simulasi pesanan.', 'success');">Kebijakan Privasi</a> yang berlaku di Toko Baju Utama.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit">Daftar Akun Baru</button>
+        </form>
+
+        <p class="switch-text">
+          Sudah memiliki akun terdaftar?
+          <button type="button" class="switch-link" onclick="switchView('login')">Masuk Sekarang</button>
+        </p>
+
+        <div class="client-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>[Anotasi Klien] Tautan 'Masuk Sekarang' akan mengarahkan pengguna kembali ke form login sebelah kiri.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (localStorage.getItem("statusLoginFrost") === "true") {
+      window.location.href = "member/beranda.html";
+    }
+
+    function showAlert(msg, type) {
+      const box = document.getElementById("alert-box");
+      box.textContent = msg;
+      box.className = "alert-box " + (type === "error" ? "alert-error" : "alert-success");
+      box.style.display = "block";
+    }
+
+    function hideAlert() {
+      const box = document.getElementById("alert-box");
+      box.style.display = "none";
+    }
+
+    function switchView(target) {
+      hideAlert();
+      document.getElementById("login-identifier").style.borderColor = "#CBD5E1";
+      document.getElementById("login-password").style.borderColor = "#CBD5E1";
+
+      const loginView = document.getElementById("view-login");
+      const regView = document.getElementById("view-register");
+      if (target === "register") {
+        loginView.classList.add("hidden");
+        regView.classList.remove("hidden");
+      } else {
+        regView.classList.add("hidden");
+        loginView.classList.remove("hidden");
+      }
+    }
+
+    function togglePass(inputId) {
+      const input = document.getElementById(inputId);
+      if (input) {
+        input.type = input.type === "password" ? "text" : "password";
+      }
+    }
+
+    function handleLupaPassword() {
+      showAlert("Silakan daftar ulang melalui link 'Daftar Akun Baru' jika lupa password akun lokal Anda.", "error");
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      hideAlert();
+
+      const namaLengkap = document.getElementById("reg-nama").value.trim();
+      const email = document.getElementById("reg-email").value.trim();
+      const telepon = document.getElementById("reg-telepon").value.trim();
+      const password = document.getElementById("reg-password").value;
+      const konfirmasi = document.getElementById("reg-konfirmasi").value;
+
+      if (password !== konfirmasi) {
+        showAlert("Konfirmasi password baru tidak cocok dengan password di atas.", "error");
+        return;
+      }
+
+      const baseUser = email.split("@")[0].replace(/[^a-zA-Z0-9._]/g, "").toLowerCase() || namaLengkap.toLowerCase().replace(/\s+/g, ".");
+      const akunList = JSON.parse(localStorage.getItem("akunFrostWearly")) || [];
+
+      const duplikat = akunList.some(a => a.email.toLowerCase() === email.toLowerCase());
+      if (duplikat) {
+        showAlert("Alamat email sudah terdaftar. Silakan klik 'Masuk Sekarang'.", "error");
+        return;
+      }
+
+      const akunBaru = {
+        username: baseUser,
+        namaLengkap: namaLengkap,
+        email: email,
+        telepon: telepon,
+        password: password
+      };
+
+      akunList.push(akunBaru);
+      localStorage.setItem("akunFrostWearly", JSON.stringify(akunList));
+
+      const profilLama = JSON.parse(localStorage.getItem("profilFrostWearly")) || {};
+      localStorage.setItem("profilFrostWearly", JSON.stringify({
+        ...profilLama,
+        username: akunBaru.username,
+        namaLengkap: akunBaru.namaLengkap,
+        email: akunBaru.email,
+        telepon: akunBaru.telepon
+      }));
+
+      localStorage.setItem("statusLoginFrost", "true");
+      showAlert("Akun berhasil dibuat! Mengarahkan ke beranda...", "success");
+      setTimeout(() => {
+        window.location.href = "member/beranda.html";
+      }, 750);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      hideAlert();
+
+      const inputUserEl = document.getElementById("login-identifier");
+      const inputPassEl = document.getElementById("login-password");
+
+      inputUserEl.style.borderColor = "#CBD5E1";
+      inputPassEl.style.borderColor = "#CBD5E1";
+
+      const identifier = inputUserEl.value.trim().toLowerCase();
+      const password = inputPassEl.value;
+
+      const akunList = JSON.parse(localStorage.getItem("akunFrostWearly")) || [];
+
+      const akunDitemukan = akunList.find(a =>
+        a.email.toLowerCase() === identifier || a.username.toLowerCase() === identifier
+      );
+
+      if (!akunDitemukan) {
+        inputUserEl.style.borderColor = "#DC2626";
+        inputUserEl.focus();
+        showAlert("Email atau username tidak ditemukan. Silakan klik 'Daftar Akun Baru' terlebih dahulu.", "error");
+        return;
+      }
+
+      if (akunDitemukan.password !== password) {
+        inputPassEl.style.borderColor = "#DC2626";
+        inputPassEl.value = "";
+        inputPassEl.focus();
+        showAlert("Password yang Anda masukkan salah! Silakan periksa kembali password Anda.", "error");
+        return;
+      }
+
+      const profilLama = JSON.parse(localStorage.getItem("profilFrostWearly")) || {};
+      localStorage.setItem("profilFrostWearly", JSON.stringify({
+        ...profilLama,
+        username: akunDitemukan.username,
+        namaLengkap: akunDitemukan.namaLengkap || profilLama.namaLengkap || "",
+        email: akunDitemukan.email,
+        telepon: akunDitemukan.telepon || profilLama.telepon || ""
+      }));
+
+      localStorage.setItem("statusLoginFrost", "true");
+      showAlert("Login berhasil! Mengarahkan ke beranda...", "success");
+      setTimeout(() => {
+        window.location.href = "member/beranda.html";
+      }, 650);
+    }
+  </script>
+</body>
+</html>

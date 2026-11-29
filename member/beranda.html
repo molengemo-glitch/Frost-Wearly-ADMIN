@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - FROST WEARLY</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F2537;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: #FFFFFF;
+      height: 60px;
+      padding: 0 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid #E2E8F0;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #0F2537;
+      font-weight: bold;
+      font-size: 16px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      max-height: 150px;
+      width: auto;
+      display: block;
+    }
+
+    .menu-nav {
+      display: flex;
+      gap: 16px;
+      list-style: none;
+      flex-shrink: 0;
+    }
+
+    .menu-nav a {
+      text-decoration: none;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .menu-nav a.aktif {
+      background-color: #EBF3FA;
+      color: #0F2537;
+      font-weight: bold;
+    }
+
+    .cari-atas {
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .input-cari {
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid #CBD5E1;
+      font-size: 13px;
+      color: #0F2537;
+      background: #FFFFFF;
+    }
+
+    .kanan-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .btn-cek-pesanan {
+      background-color: #FFFFFF;
+      color: #0F2537;
+      border: 1px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: bold;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-cek-pesanan:hover {
+      background-color: #EBF3FA;
+      border-color: #94A3B8;
+    }
+
+    .badge-keranjang {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid #CBD5E1;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #0F2537;
+      text-decoration: none;
+    }
+
+    .badge-keranjang:hover {
+      background-color: #EBF3FA;
+      border-color: #94A3B8;
+    }
+
+    .badge-keranjang span {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #0F2537;
+      color: #FFFFFF;
+      border-radius: 999px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      font-size: 11px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .grup-profil {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #0F2537;
+      font-weight: 500;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      transition: background-color 0.15s ease;
+    }
+
+    .grup-profil:hover {
+      background-color: #EBF3FA;
+    }
+
+    .profil-bulat {
+      background: #0F2537;
+      color: #FFFFFF;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* WADAH KONTEN */
+    .wadah {
+      max-width: 1200px;
+      margin: 28px auto 50px;
+      padding: 0 20px;
+    }
+
+    /* BANNER DEFINE YOUR FROST (TANPA GAMBAR BACKGROUND) */
+    .hero {
+  position: relative;
+  min-height: 340px;
+  border-radius: 16px;
+  padding: 52px 44px;
+  margin-bottom: 36px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(15, 37, 55, 0.72) 0%, rgba(15, 37, 55, 0.35) 55%, rgba(15, 37, 55, 0.12) 100%),
+    url("hero-frost.jpg") center / cover no-repeat,
+    linear-gradient(120deg, #0F2537 0%, #264D73 55%, #7FA9CC 100%);
+  color: #FFFFFF;
+}
+    .hero-teks {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+    }
+
+    .label-hero {
+      font-size: 12px;
+      font-weight: 500;
+      color: #E2E8F0;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      font-weight: bold;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: #F1F5F9;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .tombol-hero {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-gelap {
+      background-color: #111827;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-hero-gelap:hover {
+      background-color: #1F2937;
+    }
+
+    .btn-hero-terang {
+      background-color: #FFFFFF;
+      color: #0F2537;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .btn-hero-terang:hover {
+      background-color: #EBF3FA;
+    }
+
+    .judul-bagian {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .judul-bagian h2 {
+      font-size: 20px;
+      color: #0F2537;
+    }
+
+    .judul-bagian a {
+      font-size: 13px;
+      color: #0284C7;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .grid-highlight {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .kartu-produk {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kotak-foto {
+      background-color: #EBF3FA;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .kotak-foto img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .isi-kartu {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .kategori-teks {
+      font-size: 11px;
+      font-weight: bold;
+      color: #0284C7;
+      text-transform: uppercase;
+    }
+
+    .nama-produk {
+      font-size: 15px;
+      font-weight: bold;
+      margin: 5px 0 6px;
+      color: #0F2537;
+    }
+
+    .deskripsi-produk {
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .harga-produk {
+      font-size: 14px;
+      font-weight: bold;
+      color: #0F2537;
+      margin-bottom: 12px;
+    }
+
+    .btn-tambah-keranjang {
+      width: 100%;
+      background-color: #0F2537;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-tambah-keranjang:hover {
+      background-color: #1E3A5F;
+    }
+
+    /* MENGAPA FROST WEARLY */
+    .section-keunggulan {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-bottom: 36px;
+    }
+
+    .section-keunggulan h2 {
+      font-size: 20px;
+      color: #0F2537;
+      margin-bottom: 18px;
+    }
+
+    .grid-keunggulan {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .kartu-keunggulan h3 {
+      font-size: 14px;
+      color: #0F2537;
+      margin-bottom: 6px;
+    }
+
+    .kartu-keunggulan p {
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.6;
+    }
+
+    /* FOOTER */
+    .footer {
+      background-color: #EBF3FA;
+      margin-top: 50px;
+      color: #334155;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 36px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr;
+      gap: 32px;
+    }
+
+    .footer-brand {
+      font-size: 16px;
+      font-weight: bold;
+      color: #0F2537;
+      margin-bottom: 10px;
+    }
+
+    .footer-grid h4 {
+      color: #0F2537;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .footer-grid p,
+    .footer-grid li {
+      font-size: 13px;
+      line-height: 1.8;
+      list-style: none;
+      color: #475569;
+    }
+
+    .footer-grid a {
+      text-decoration: none;
+      color: #475569;
+    }
+
+    .footer-grid a:hover {
+      color: #0284C7;
+    }
+
+    .footer-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .footer-item svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: #0F2537;
+    }
+
+    .footer-bawah {
+      background-color: #000000;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-highlight {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-keunggulan {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid-highlight,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .menu-nav,
+      .cari-atas {
+        display: none;
+      }
+      .hero {
+        padding: 36px 24px;
+        min-height: 300px;
+      }
+      .hero h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="beranda.html" class="logo">
+      <img src="logo_frost_wearly.png" alt="Frost Wearly" onerror="this.style.display='none'">
+    </a>
+
+    <ul class="menu-nav">
+      <li><a href="beranda.html" class="aktif">Beranda</a></li>
+      <li><a href="katalog.html">Katalog</a></li>
+      <li><a href="tentang-kami.html">Tentang Kami</a></li>
+    </ul>
+
+    <div class="cari-atas">
+      <input type="text" id="cari-beranda" class="input-cari" placeholder="Cari produk Frost Wearly..." onkeydown="if(event.key==='Enter'){window.location.href='katalog.html?q='+encodeURIComponent(this.value.trim());}">
+    </div>
+
+    <div class="kanan-nav">
+      <a href="pesanan-berhasil.html" class="btn-cek-pesanan">Cek Pesanan</a>
+
+      <a href="katalog.html" class="badge-keranjang" aria-label="Keranjang">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span id="jumlah-keranjang">0</span>
+      </a>
+
+      <a href="profil.html" class="grup-profil">
+        <div class="profil-bulat" aria-label="Profil">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <span class="nama-profil-nav">syafiraa</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wadah">
+    <section class="hero">
+      <div class="hero-teks">
+        <div class="label-hero">New Arrivals</div>
+        <h1>Define Your Frost</h1>
+        <p>Jelajahi koleksi terkurasi untuk semua orang. Istimewa, dibuat dengan cermat, dan dirancang dengan sempurna untuk gaya Modern Urban &amp; Streetwear kamu.</p>
+        <div class="tombol-hero">
+          <a href="katalog.html" class="btn-hero-gelap">Beli sekarang</a>
+          <a href="tentang-kami.html" class="btn-hero-terang">Tentang Kami</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="judul-bagian">
+        <h2>Koleksi Unggulan</h2>
+        <a href="katalog.html">Lihat semua katalog</a>
+      </div>
+
+      <div class="grid-highlight">
+        <div class="kartu-produk">
+          <div class="kotak-foto"><img src="../img/glacier-hoodie.png" alt="Frost Glacier Hoodie"></div>
+          <div class="isi-kartu">
+            <div>
+              <div class="kategori-teks">HOODIE</div>
+              <div class="nama-produk">Frost Glacier Hoodie</div>
+              <p class="deskripsi-produk">Hoodie fleece tebal warna ice blue dengan potongan boxy modern.</p>
+              <div class="harga-produk">Rp 249.000</div>
+            </div>
+            <button type="button" class="btn-tambah-keranjang" onclick="tambahKeKeranjang('Frost Glacier Hoodie', 249000)">+ Tambah ke Keranjang</button>
+          </div>
+        </div>
+
+        <div class="kartu-produk">
+          <div class="kotak-foto"><img src="../img/arctic-oversize.png" alt="Arctic Oversize Tee"></div>
+          <div class="isi-kartu">
+            <div>
+              <div class="kategori-teks">KAOS</div>
+              <div class="nama-produk">Arctic Oversize Tee</div>
+              <p class="deskripsi-produk">Kaos katun combed 24s warna putih salju dengan sablon minimalis.</p>
+              <div class="harga-produk">Rp 129.000</div>
+            </div>
+            <button type="button" class="btn-tambah-keranjang" onclick="tambahKeKeranjang('Arctic Oversize Tee', 129000)">+ Tambah ke Keranjang</button>
+          </div>
+        </div>
+
+        <div class="kartu-produk">
+          <div class="kotak-foto"><img src="../img/cargo-jeans.png" alt="Polar Cargo Pants"></div>
+          <div class="isi-kartu">
+            <div>
+              <div class="kategori-teks">CELANA</div>
+              <div class="nama-produk">Polar Cargo Pants</div>
+              <p class="deskripsi-produk">Celana cargo multi-saku bahan ripstop ringan warna dark navy.</p>
+              <div class="harga-produk">Rp 219.000</div>
+            </div>
+            <button type="button" class="btn-tambah-keranjang" onclick="tambahKeKeranjang('Polar Cargo Pants', 219000)">+ Tambah ke Keranjang</button>
+          </div>
+        </div>
+
+        <div class="kartu-produk">
+          <div class="kotak-foto"><img src="../img/windbreaker.png" alt="Subzero Windbreaker"></div>
+          <div class="isi-kartu">
+            <div>
+              <div class="kategori-teks">HOODIE</div>
+              <div class="nama-produk">Subzero Windbreaker</div>
+              <p class="deskripsi-produk">Jaket parasut tahan angin dengan lapisan dalam yang sejuk.</p>
+              <div class="harga-produk">Rp 289.000</div>
+            </div>
+            <button type="button" class="btn-tambah-keranjang" onclick="tambahKeKeranjang('Subzero Windbreaker', 289000)">+ Tambah ke Keranjang</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-keunggulan">
+      <h2>Mengapa Frost Wearly?</h2>
+      <div class="grid-keunggulan">
+        <div class="kartu-keunggulan">
+          <h3>Estetika Dingin &amp; Bersih</h3>
+          <p>Palet warna ice blue, putih salju, dan navy yang mudah dipadupadankan untuk tampilan kasual maupun streetwear.</p>
+        </div>
+        <div class="kartu-keunggulan">
+          <h3>Material Nyaman Dipakai</h3>
+          <p>Dipilih agar tetap adem, ringan, dan nyaman digunakan beraktivitas sepanjang hari.</p>
+        </div>
+        <div class="kartu-keunggulan">
+          <h3>Potongan Modern Terkurasi</h3>
+          <p>Siluet boxy dan relaxed fit yang rapi serta proporsional untuk berbagai gaya harian.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">FROST WEARLY</div>
+        <p>Modern Urban &amp; Streetwear Fashion dengan sentuhan estetika dingin yang elegan. Dirancang untuk kenyamanan maksimal di setiap langkahmu.</p>
+      </div>
+
+      <div>
+        <h4>Jelajah</h4>
+        <ul>
+          <li><a href="beranda.html">Beranda</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="tentang-kami.html">Tentang Kami</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Hubungi Kami</h4>
+        <div class="footer-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.37 1.6.72 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.74.35 1.53.6 2.34.72A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>+62 812-3456-7890</span>
+        </div>
+
+        <div class="footer-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>frostwearly@gmail.com</span>
+        </div>
+
+        <div class="footer-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Jl. Bromo No. 67, Malang, Jawa Timur</span>
+        </div>
+      </div>
+
+      <div>
+        <h4>Ikuti Kami</h4>
+        <div class="footer-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@frostwearly.official.mlg</span>
+        </div>
+
+        <div class="footer-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+          </svg>
+          <span>@frost.wearly.mlg</span>
+        </div>
+
+        <div class="footer-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>0821-7101-7051</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bawah">
+      Copyright &copy; 2026 FrostWearly All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    function updateBadgeKeranjang() {
+      const keranjang = JSON.parse(localStorage.getItem("keranjangFrostWearly")) || [];
+      const totalItem = keranjang.reduce((sum, item) => sum + Number(item.qty || 1), 0);
+      const badge = document.getElementById("jumlah-keranjang");
+      if (badge) badge.textContent = totalItem;
+    }
+
+    function tambahKeKeranjang(nama, harga) {
+      const keranjang = JSON.parse(localStorage.getItem("keranjangFrostWearly")) || [];
+      const idx = keranjang.findIndex(item => item.nama === nama && item.ukuran === "M");
+      if (idx > -1) {
+        keranjang[idx].qty = Number(keranjang[idx].qty || 1) + 1;
+      } else {
+        keranjang.push({ nama: nama, harga: harga, ukuran: "M", qty: 1 });
+      }
+      localStorage.setItem("keranjangFrostWearly", JSON.stringify(keranjang));
+      updateBadgeKeranjang();
+    }
+
+    (function sinkronBeranda() {
+      const profil = JSON.parse(localStorage.getItem("profilFrostWearly"));
+      const username = (profil && profil.username) ? profil.username : "syafiraa";
+      document.querySelectorAll(".nama-profil-nav").forEach(el => {
+        el.textContent = username;
+      });
+      updateBadgeKeranjang();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog - Frost Wearly</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F2537;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: #FFFFFF;
+      height: 60px;
+      padding: 0 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #0F2537;
+      font-weight: bold;
+      font-size: 16px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      max-height: 150px;
+      width: auto;
+      display: block;
+    }
+
+    .menu-nav {
+      display: flex;
+      gap: 16px;
+      list-style: none;
+      flex-shrink: 0;
+    }
+
+    .menu-nav a {
+      text-decoration: none;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .menu-nav a.aktif {
+      background-color: #EBF3FA;
+      color: #0F2537;
+      font-weight: bold;
+    }
+
+    .cari-atas {
+      flex: 1;
+      max-width: 380px;
+    }
+
+    .cari-atas .input-cari {
+      width: 100%;
+    }
+
+    .kanan-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .btn-cek-pesanan {
+      background-color: #FFFFFF;
+      color: #0F2537;
+      border: 1px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-cek-pesanan:hover {
+      background-color: #EBF3FA;
+      border-color: #94A3B8;
+    }
+
+    .badge-keranjang {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid #CBD5E1;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #0F2537;
+      cursor: pointer;
+    }
+
+    .badge-keranjang:hover {
+      background-color: #EBF3FA;
+      border-color: #94A3B8;
+    }
+
+    .badge-keranjang span {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #0F2537;
+      color: #FFFFFF;
+      border-radius: 999px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      font-size: 11px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .grup-profil {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #0F2537;
+      font-weight: 500;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      transition: background-color 0.15s ease;
+    }
+
+    .grup-profil:hover {
+      background-color: #EBF3FA;
+    }
+
+    .profil-bulat {
+      background: #0F2537;
+      color: #FFFFFF;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* WADAH KONTEN */
+    .wadah {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .banner-katalog {
+      background-color: #EBF3FA;
+      padding: 28px 32px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+    }
+
+    .banner-katalog h1 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .banner-katalog p {
+      color: #475569;
+      font-size: 14px;
+    }
+
+    /* BAGIAN KOLEKSI BARU */
+    .bagian-koleksi-baru {
+      margin-bottom: 36px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .judul-seksi {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .judul-seksi h2 {
+      font-size: 20px;
+      color: #0F2537;
+    }
+
+    .judul-seksi span {
+      font-size: 12px;
+      color: #0284C7;
+      font-weight: bold;
+    }
+
+    /* FILTER */
+    .bar-filter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .tombol-filter {
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0F2537;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tombol-filter.aktif {
+      background: #0F2537;
+      color: #FFFFFF;
+      border-color: #0F2537;
+    }
+
+    .input-cari {
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid #CBD5E1;
+      font-size: 13px;
+      min-width: 210px;
+      color: #0F2537;
+      background: #FFFFFF;
+    }
+
+    /* GRID 4 KOLOM */
+    .grid-produk {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .kartu-produk {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .kartu-produk:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 37, 55, 0.08);
+    }
+
+    .kotak-foto {
+      background-color: #EBF3FA;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+      color: #334155;
+      overflow: hidden;
+    }
+
+    .kotak-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .isi-kartu {
+      padding: 14px;
+    }
+
+    .kategori-teks {
+      font-size: 11px;
+      font-weight: bold;
+      color: #0284C7;
+      text-transform: uppercase;
+    }
+
+    .nama-produk {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 6px 0;
+      color: #0F2537;
+    }
+
+    .deskripsi-produk {
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .harga-produk {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #0F2537;
+    }
+
+    .tombol-keranjang {
+      width: 100%;
+      background-color: #0F2537;
+      color: #FFFFFF;
+      border: none;
+      padding: 9px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .tombol-keranjang:hover {
+      background-color: #1E3A5F;
+    }
+
+    /* TOMBOL MELAYANG CUSTOM PESANANMU */
+    .tombol-custom-melayang {
+      position: fixed;
+      right: 24px;
+      top: 84px;
+      z-index: 95;
+      background-color: #0F2537;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      border: 1px solid #BAE6FD;
+      box-shadow: 0 12px 26px rgba(15, 37, 55, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .tombol-custom-melayang:hover {
+      background-color: #1E3A5F;
+      transform: scale(1.04);
+      box-shadow: 0 16px 32px rgba(15, 37, 55, 0.36);
+    }
+
+    /* MODAL KERANJANG & CEK PESANAN */
+    .overlay-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 37, 55, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay-modal.buka {
+      display: flex;
+    }
+
+    .kotak-modal {
+      background-color: #FFFFFF;
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(15, 37, 55, 0.25);
+    }
+
+    .kotak-modal-pesanan {
+      max-width: 740px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 26px 28px;
+    }
+
+    .tutup-modal {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      font-weight: bold;
+      color: #64748B;
+      cursor: pointer;
+    }
+
+    .item-keranjang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 13px;
+      gap: 10px;
+    }
+
+    .kontrol-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 2px 6px;
+      background-color: #F8FAFC;
+    }
+
+    .btn-qty {
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 4px;
+      background-color: #FFFFFF;
+      color: #0F2537;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .btn-qty:hover {
+      background-color: #EBF3FA;
+    }
+
+    .angka-qty {
+      min-width: 18px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: #0F2537;
+    }
+
+    .btn-hapus-item {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .kartu-riwayat-pesanan {
+      border: 1px solid #DCE5EE;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      background-color: #FFFFFF;
+    }
+
+    .header-riwayat-pesanan {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .badge-tahap-pesanan {
+      background-color: #EBF3FA;
+      color: #0F2537;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .btn-update-tahap {
+      background-color: #16232E;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-update-tahap:hover {
+      background-color: #0F2537;
+    }
+
+    .link-detail-pesanan {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 12px;
+      color: #0284C7;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .grid-alur-pesanan {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .kotak-tahap-pesanan {
+      border: 1px solid #CBD5E1;
+      background-color: #FFFFFF;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .kotak-tahap-pesanan.selesai {
+      border-color: #0F2537;
+      background-color: #EBF3FA;
+    }
+
+    /* FOOTER */
+    .footer {
+      background-color: #EBF3FA;
+      margin-top: 50px;
+      color: #334155;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 36px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr;
+      gap: 32px;
+    }
+
+    .footer-brand {
+      font-size: 16px;
+      font-weight: bold;
+      color: #0F2537;
+      margin-bottom: 10px;
+    }
+
+    .footer-grid h4 {
+      color: #0F2537;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .footer-grid p,
+    .footer-grid li {
+      font-size: 13px;
+      line-height: 1.8;
+      list-style: none;
+      color: #475569;
+    }
+
+    .footer-grid a {
+      text-decoration: none;
+      color: #475569;
+    }
+
+    .footer-grid a:hover {
+      color: #0284C7;
+    }
+
+    .info-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .info-footer svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: #0F2537;
+    }
+
+    .footer-bawah {
+      background-color: #000000;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .cari-atas {
+        max-width: 220px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .grid-produk {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .grid-produk,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-alur-pesanan {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .menu-nav,
+      .cari-atas {
+        display: none;
+      }
+      .tombol-custom-melayang {
+        right: 14px;
+        top: 72px;
+        padding: 10px 15px;
+        font-size: 12px;
+      }
+      .tombol-custom-melayang:hover {
+        transform: scale(1.03);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="beranda.html" class="logo">
+      <img src="logo_frost_wearly.png" alt="Frost Wearly" onerror="this.style.display='none'">
+    </a>
+
+    <ul class="menu-nav">
+      <li><a href="beranda.html">Beranda</a></li>
+      <li><a href="katalog.html" class="aktif">Katalog</a></li>
+      <li><a href="tentang-kami.html">Tentang Kami</a></li>
+    </ul>
+
+    <div class="cari-atas">
+      <input type="text" id="cari-nama" class="input-cari" placeholder="Cari produk Frost Wearly..." oninput="renderProduk()">
+    </div>
+
+    <div class="kanan-nav">
+      <button type="button" class="btn-cek-pesanan" onclick="bukaModalCekPesanan()">Cek Pesanan</button>
+
+      <button type="button" class="badge-keranjang" onclick="bukaModalKeranjang()" aria-label="Keranjang">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span id="jumlah-keranjang">0</span>
+      </button>
+
+      <a href="profil.html" class="grup-profil">
+        <div class="profil-bulat" aria-label="Profil">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <span id="nama-nav-profil">syafiraa</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wadah">
+    <section class="banner-katalog">
+      <h1>Katalog Koleksi Frost Wearly</h1>
+      <p>Temukan koleksi Modern Urban &amp; Streetwear dengan nuansa dingin yang elegan dan nyaman dipakai sehari-hari.</p>
+    </section>
+
+    <!-- KOLEKSI BARU -->
+    <section id="koleksi-baru" class="bagian-koleksi-baru">
+      <div class="judul-seksi">
+        <h2>Koleksi Baru</h2>
+        <span>NEW DROP</span>
+      </div>
+      <div id="wadah-koleksi-baru" class="grid-produk"></div>
+    </section>
+
+    <!-- KATALOG LENGKAP -->
+    <section id="katalog-lengkap">
+      <div class="judul-seksi">
+        <h2>Katalog</h2>
+        <span>SEMUA KOLEKSI</span>
+      </div>
+
+      <div class="bar-filter">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="tombol-filter aktif" onclick="filterKategori('Semua', this)">Semua</button>
+          <button class="tombol-filter" onclick="filterKategori('Hoodie', this)">Hoodie &amp; Outerwear</button>
+          <button class="tombol-filter" onclick="filterKategori('Kaos', this)">Kaos Oversize</button>
+          <button class="tombol-filter" onclick="filterKategori('Crewneck', this)">Crewneck</button>
+          <button class="tombol-filter" onclick="filterKategori('Windbreaker', this)">Windbreaker</button>
+          <button class="tombol-filter" onclick="filterKategori('Celana', this)">Celana &amp; Cargo</button>
+        </div>
+      </div>
+
+      <div id="wadah-produk" class="grid-produk"></div>
+    </section>
+  </main>
+
+  <!-- TOMBOL MELAYANG CUSTOM PESANANMU -->
+  <a href="custom.html" class="tombol-custom-melayang">Custom Pesananmu!</a>
+
+  <!-- MODAL KERANJANG -->
+  <div id="modal-keranjang" class="overlay-modal" onclick="tutupLuar(event, 'modal-keranjang')">
+    <div class="kotak-modal">
+      <button class="tutup-modal" onclick="tutupModal('modal-keranjang')">&times;</button>
+      <h2 style="font-size: 18px; margin-bottom: 12px;">Keranjang Belanja</h2>
+      <div id="daftar-isi-keranjang" style="max-height: 260px; overflow-y: auto;"></div>
+      <div style="display: flex; justify-content: space-between; font-weight: bold; margin: 16px 0; font-size: 15px;">
+        <span>Total Belanja</span>
+        <span id="total-harga-keranjang">Rp 0</span>
+      </div>
+      <button class="tombol-keranjang" onclick="checkoutKeranjang()">Checkout Sekarang</button>
+    </div>
+  </div>
+
+  <!-- MODAL CEK PESANAN & ALUR PENGIRIMAN -->
+  <div id="modal-cek-pesanan" class="overlay-modal" onclick="tutupLuar(event, 'modal-cek-pesanan')">
+    <div class="kotak-modal kotak-modal-pesanan">
+      <button class="tutup-modal" onclick="tutupModal('modal-cek-pesanan')">&times;</button>
+      <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 4px;">Cek Pesanan &amp; Alur Pengiriman</h2>
+      <p style="font-size: 13px; color: #64748B; margin-bottom: 18px;">Pantau status pesanan dan tahapan pengiriman untuk akun <strong id="username-modal-pesanan">syafiraa</strong>.</p>
+      <div id="daftar-riwayat-pesanan"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">FROST WEARLY</div>
+        <p>Modern Urban &amp; Streetwear Fashion dengan sentuhan estetika dingin yang elegan. Dirancang untuk kenyamanan maksimal di setiap langkahmu.</p>
+      </div>
+
+      <div>
+        <h4>Jelajah</h4>
+        <ul>
+          <li><a href="beranda.html">Beranda</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="tentang-kami.html">Tentang Kami</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Hubungi Kami</h4>
+        <div class="info-footer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>+62 812-3456-7890</span>
+        </div>
+        <div class="info-footer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>frostwearly@gmail.com</span>
+        </div>
+        <div class="info-footer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Jl. Bromo No. 67, Malang, Jawa Timur</span>
+        </div>
+      </div>
+
+      <div>
+        <h4>Ikuti Kami</h4>
+        <div class="info-footer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@frostwearly.official.mlg</span>
+        </div>
+        <div class="info-footer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@frost.wearly.mlg</span>
+        </div>
+        <div class="info-footer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>0821-7101-7051</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bawah">
+      Copyright &copy; 2026 FrostWearly All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    let produkList = [
+      {
+        nama: "Frost Glacier Hoodie",
+        kategori: "Hoodie",
+        hargaAngka: 249000,
+        harga: "Rp 249.000",
+        gambar: "../img/glacier-hoodie.png",
+        koleksiBaru: true,
+        deskripsi: "Hoodie fleece tebal warna ice blue dengan potongan boxy modern."
+      },
+      {
+        nama: "Arctic Oversize Tee",
+        kategori: "Kaos",
+        hargaAngka: 129000,
+        harga: "Rp 129.000",
+        gambar: "../img/arctic-oversize.png",
+        koleksiBaru: true,
+        deskripsi: "Kaos katun combed 24s warna putih salju dengan sablon minimalis."
+      },
+      {
+        nama: "Polar Cargo Jeans",
+        kategori: "Celana",
+        hargaAngka: 219000,
+        harga: "Rp 219.000",
+        gambar: "../img/cargo-jeans.png",
+        koleksiBaru: true,
+        deskripsi: "Celana cargo multi-saku bahan ripstop ringan warna dark navy."
+      },
+      {
+        nama: "Subzero Windbreaker",
+        kategori: "Windbreaker",
+        hargaAngka: 289000,
+        harga: "Rp 289.000",
+        gambar: "../img/windbreaker.png",
+        koleksiBaru: true,
+        deskripsi: "Jaket parasut tahan angin dengan lapisan dalam yang sejuk."
+      },
+      {
+        nama: "Mist Graphic T-Shirt",
+        kategori: "Kaos",
+        hargaAngka: 135000,
+        harga: "Rp 135.000",
+        gambar: "../img/graphic-shirt.png",
+        deskripsi: "Kaos oversize abu-abu muda dengan tipografi khas Frost Wearly."
+      },
+      {
+        nama: "Snowdrift Relaxed Pants",
+        kategori: "Celana",
+        hargaAngka: 199000,
+        harga: "Rp 199.000",
+        gambar: "../img/sweetpants.png",
+        deskripsi: "Celana panjang potongan lurus yang nyaman untuk gaya harian."
+      },
+      {
+        nama: "Glacier Zip Jacket",
+        kategori: "Hoodie",
+        hargaAngka: 269000,
+        harga: "Rp 269.000",
+        gambar: "../img/jacket.png",
+        deskripsi: "Jaket resleting bergaya urban dengan bahan nyaman dan ringan."
+      },
+      {
+        nama: "Iceberg Boxy Tee",
+        kategori: "Kaos",
+        hargaAngka: 139000,
+        harga: "Rp 139.000",
+        gambar: "../img/red-shirt.png",
+        deskripsi: "Kaos potongan boxy warna biru es lembut untuk tampilan kasual."
+      },
+      {
+        nama: "Nordic Fleece Crewneck",
+        kategori: "Crewneck",
+        hargaAngka: 215000,
+        harga: "Rp 215.000",
+        gambar: "../img/fleece-crewneck.png",
+        deskripsi: "Sweater crewneck bahan cotton fleece lembut warna frost grey dengan rib elastis."
+      },
+      {
+        nama: "Blizzard Heavy Crewneck",
+        kategori: "Crewneck",
+        hargaAngka: 229000,
+        harga: "Rp 229.000",
+        gambar: "../img/heavy-crewneck.png",
+        deskripsi: "Crewneck potongan relaxed fit warna dark navy dengan bordir minimalis di dada."
+      },
+      {
+        nama: "Alpine Shell Windbreaker",
+        kategori: "Windbreaker",
+        hargaAngka: 309000,
+        harga: "Rp 309.000",
+        gambar: "../img/alpine-windbreaker.png",
+        deskripsi: "Windbreaker water-repellent dua warna ice blue & navy untuk aktivitas outdoor."
+      },
+      {
+        nama: "Frostbyte Utility Windbreaker",
+        kategori: "Windbreaker",
+        hargaAngka: 295000,
+        harga: "Rp 295.000",
+        gambar: "../img/utility-windbreaker.png",
+        deskripsi: "Jaket windbreaker ringan warna snow white dengan resleting anti-angin dan saku samping."
+      }
+    ];
+
+    localStorage.setItem("produkFrostWearly", JSON.stringify(produkList));
+
+    let kategoriAktif = "Semua";
+    let keranjang = JSON.parse(localStorage.getItem("keranjangFrostWearly")) || [];
+
+    const tahapPengiriman = [
+      { judul: "Pesanan Dibuat", ket: "Transaksi tercatat" },
+      { judul: "Dikemas", ket: "Penyiapan & QC" },
+      { judul: "Dalam Pengiriman", ket: "Diantar kurir" },
+      { judul: "Selesai", ket: "Paket diterima" }
+    ];
+
+    function muatUsernameProfil() {
+      const profil = JSON.parse(localStorage.getItem("profilFrostWearly"));
+      const username = (profil && profil.username) ? profil.username : "syafiraa";
+      const navUser = document.getElementById("nama-nav-profil");
+      const modalUser = document.getElementById("username-modal-pesanan");
+      if (navUser) navUser.textContent = username;
+      if (modalUser) modalUser.textContent = username;
+    }
+
+    function formatRupiah(angka) {
+      return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+    }
+
+    function updateBadgeKeranjang() {
+      let totalItem = keranjang.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("jumlah-keranjang").textContent = totalItem;
+      localStorage.setItem("keranjangFrostWearly", JSON.stringify(keranjang));
+    }
+
+    function filterKategori(kat, tombol) {
+      kategoriAktif = kat;
+      document.querySelectorAll(".tombol-filter").forEach(btn => btn.classList.remove("aktif"));
+      tombol.classList.add("aktif");
+      renderProduk();
+    }
+
+    function tambahKeKeranjang(index, ukuran = "M") {
+      let produk = produkList[index];
+      let sudahAda = keranjang.find(item => item.nama === produk.nama && item.ukuran === ukuran);
+
+      if (sudahAda) {
+        sudahAda.qty += 1;
+      } else {
+        keranjang.push({
+          nama: produk.nama,
+          hargaAngka: produk.hargaAngka,
+          ukuran: ukuran,
+          qty: 1
+        });
+      }
+
+      updateBadgeKeranjang();
+      alert(produk.nama + " (Ukuran " + ukuran + ") masuk ke keranjang!");
+    }
+
+    function bukaDetailProduk(index) {
+      localStorage.setItem("produkFrostWearly", JSON.stringify(produkList));
+      window.location.href = `detail-produk.html?id=${index}`;
+    }
+
+    function ubahQty(idx, selisih) {
+      if (!keranjang[idx]) return;
+      keranjang[idx].qty += selisih;
+
+      if (keranjang[idx].qty <= 0) {
+        keranjang.splice(idx, 1);
+      }
+
+      updateBadgeKeranjang();
+      bukaModalKeranjang();
+    }
+
+    function bukaModalKeranjang() {
+      let wadah = document.getElementById("daftar-isi-keranjang");
+      let totalHarga = 0;
+
+      if (keranjang.length === 0) {
+        wadah.innerHTML = `<p style="font-size:13px; color:#64748B; text-align:center; padding:20px 0;">Keranjang masih kosong.</p>`;
+      } else {
+        wadah.innerHTML = keranjang.map((item, idx) => {
+          let subtotal = item.hargaAngka * item.qty;
+          totalHarga += subtotal;
+          return `
+            <div class="item-keranjang-row">
+              <div>
+                <strong>${item.nama}</strong> (${item.ukuran})<br>
+                <span style="color:#64748B; font-size:12px;">${item.qty} x ${formatRupiah(item.hargaAngka)}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+                <strong>${formatRupiah(subtotal)}</strong>
+                <button type="button" class="btn-hapus-item" onclick="hapusDariKeranjang(${idx})">Hapus</button>
+                <div class="kontrol-qty">
+                  <button type="button" class="btn-qty" onclick="ubahQty(${idx}, -1)" title="Kurangi jumlah">-</button>
+                  <span class="angka-qty">${item.qty}</span>
+                  <button type="button" class="btn-qty" onclick="ubahQty(${idx}, 1)" title="Tambah jumlah">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("total-harga-keranjang").textContent = formatRupiah(totalHarga);
+      document.getElementById("modal-keranjang").classList.add("buka");
+    }
+
+    function hapusDariKeranjang(idx) {
+      keranjang.splice(idx, 1);
+      updateBadgeKeranjang();
+      bukaModalKeranjang();
+    }
+
+    function checkoutKeranjang() {
+      if (keranjang.length === 0) {
+        alert("Keranjang masih kosong, pilih produk dulu ya!");
+        return;
+      }
+      localStorage.setItem("pesananCheckoutFrostWearly", JSON.stringify(keranjang));
+      window.location.href = "pembayaran.html";
+    }
+
+    function ambilRiwayatPesanan() {
+      const terakhir = JSON.parse(localStorage.getItem("pesananTerakhirFrostWearly"));
+      let riwayat = JSON.parse(localStorage.getItem("riwayatPesananFrostWearly"));
+      if (!Array.isArray(riwayat)) riwayat = [];
+
+      if (terakhir && terakhir.kodePesanan) {
+        const idxAda = riwayat.findIndex(p => p.kodePesanan === terakhir.kodePesanan);
+        if (idxAda === -1) {
+          riwayat.unshift({ ...terakhir, tahapAktif: Number(terakhir.tahapAktif || 1) });
+        } else {
+          riwayat[idxAda] = {
+            ...riwayat[idxAda],
+            ...terakhir,
+            tahapAktif: Number(terakhir.tahapAktif || riwayat[idxAda].tahapAktif || 1)
+          };
+          const dipindah = riwayat.splice(idxAda, 1)[0];
+          riwayat.unshift(dipindah);
+        }
+        localStorage.setItem("riwayatPesananFrostWearly", JSON.stringify(riwayat));
+      }
+
+      return riwayat;
+    }
+
+    function bukaModalCekPesanan() {
+      muatUsernameProfil();
+      renderRiwayatPesanan();
+      document.getElementById("modal-cek-pesanan").classList.add("buka");
+    }
+
+    function renderRiwayatPesanan() {
+      const wadah = document.getElementById("daftar-riwayat-pesanan");
+      const riwayat = ambilRiwayatPesanan();
+
+      if (riwayat.length === 0) {
+        wadah.innerHTML = `<p style="font-size:13px; color:#64748B; text-align:center; padding:20px 0;">Belum ada pesanan yang dibuat.</p>`;
+        return;
+      }
+
+      wadah.innerHTML = riwayat.map((pesanan, idx) => {
+        const tahap = Math.min(Math.max(Number(pesanan.tahapAktif || 1), 1), 4);
+        const daftarNamaItem = (pesanan.items || []).map(i => `${i.nama} (${i.qty}x)`).join(", ");
+        const estimasi = (pesanan.kurir || "").toLowerCase().includes("sicepat")
+          ? "Estimasi tiba: 1 hari"
+          : "Estimasi tiba: 2 - 3 hari kerja";
+
+        const stepperHtml = tahapPengiriman.map((t, i) => {
+          const aktif = (i + 1) <= tahap;
+          return `
+            <div class="kotak-tahap-pesanan ${aktif ? "selesai" : ""}">
+              <div style="font-size:10px; font-weight:bold; color:${aktif ? "#0F2537" : "#94A3B8"}; margin-bottom:2px;">Tahap ${i + 1}</div>
+              <div style="font-size:12px; font-weight:bold; color:#0F2537; margin-bottom:2px;">${t.judul}</div>
+              <div style="font-size:11px; color:#64748B;">${t.ket}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="kartu-riwayat-pesanan">
+            <div class="header-riwayat-pesanan">
+              <div>
+                <strong style="font-size:15px;">${pesanan.kodePesanan}</strong>
+                <span class="badge-tahap-pesanan">${tahapPengiriman[tahap - 1].judul}</span>
+                <div style="font-size:13px; color:#334155; margin-top:5px;">${daftarNamaItem || "Produk Frost Wearly"}</div>
+                <div style="font-size:12px; color:#64748B; margin-top:3px;">
+                  Kurir: <strong>${pesanan.kurir || "JNE Reguler"}</strong> (${estimasi}) &bull; ${pesanan.metodeBayar || "Transfer Bank"}
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <strong style="font-size:15px;">${formatRupiah(pesanan.totalBayar)}</strong><br>
+                <button type="button" class="btn-update-tahap" style="margin-top:7px;" onclick="updateTahapPesanan(${idx})">Update Tahap</button><br>
+                <a href="pesanan-berhasil.html" onclick="bukaDetailStruk(${idx})" class="link-detail-pesanan">Lihat Detail Struk &rsaquo;</a>
+              </div>
+            </div>
+            <div class="grid-alur-pesanan">${stepperHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateTahapPesanan(idx) {
+      const riwayat = ambilRiwayatPesanan();
+      if (!riwayat[idx]) return;
+      const saatIni = Number(riwayat[idx].tahapAktif || 1);
+      riwayat[idx].tahapAktif = saatIni < 4 ? saatIni + 1 : 1;
+      localStorage.setItem("riwayatPesananFrostWearly", JSON.stringify(riwayat));
+      localStorage.setItem("pesananTerakhirFrostWearly", JSON.stringify(riwayat[idx]));
+      renderRiwayatPesanan();
+    }
+
+    function bukaDetailStruk(idx) {
+      const riwayat = ambilRiwayatPesanan();
+      if (riwayat[idx]) {
+        localStorage.setItem("pesananTerakhirFrostWearly", JSON.stringify(riwayat[idx]));
+      }
+    }
+
+    function tutupModal(id) {
+      document.getElementById(id).classList.remove("buka");
+    }
+
+    function tutupLuar(event, id) {
+      if (event.target.id === id) {
+        tutupModal(id);
+      }
+    }
+
+    function buatKartuProdukHTML(item, index) {
+      return `
+        <div class="kartu-produk" onclick="bukaDetailProduk(${index})">
+          <div>
+            <div class="kotak-foto">
+              <img src="${item.gambar}" alt="${item.nama}">
+            </div>
+            <div class="isi-kartu">
+              <div class="kategori-teks">${item.kategori}</div>
+              <div class="nama-produk">${item.nama}</div>
+              <p class="deskripsi-produk">${item.deskripsi}</p>
+              <div class="harga-produk">${item.harga}</div>
+            </div>
+          </div>
+          <div style="padding: 0 14px 14px;">
+            <button class="tombol-keranjang" onclick="event.stopPropagation(); tambahKeKeranjang(${index})">
+              + Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderKoleksiBaru() {
+      let wadahBaru = document.getElementById("wadah-koleksi-baru");
+      if (!wadahBaru) return;
+      wadahBaru.innerHTML = "";
+
+      produkList.forEach((item, index) => {
+        if (item.koleksiBaru) {
+          wadahBaru.innerHTML += buatKartuProdukHTML(item, index);
+        }
+      });
+    }
+
+    function renderProduk() {
+      let wadah = document.getElementById("wadah-produk");
+      let cari = document.getElementById("cari-nama").value.toLowerCase();
+      wadah.innerHTML = "";
+
+      produkList.forEach((item, index) => {
+        let cocokKategori = (kategoriAktif === "Semua") || (item.kategori === kategoriAktif);
+        let cocokNama = item.nama.toLowerCase().includes(cari);
+
+        if (cocokKategori && cocokNama) {
+          wadah.innerHTML += buatKartuProdukHTML(item, index);
+        }
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const queryAwal = params.get("q");
+    if (queryAwal) {
+      document.getElementById("cari-nama").value = queryAwal;
+    }
+
+    muatUsernameProfil();
+    updateBadgeKeranjang();
+    renderKoleksiBaru();
+    renderProduk();
+  </script>
+</body>
+</html>
