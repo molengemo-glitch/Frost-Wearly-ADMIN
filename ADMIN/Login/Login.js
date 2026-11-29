@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const tombolMata = document.getElementById("tombolMata");
     const linkLupaSandi = document.getElementById("linkLupaSandi");
 
-    // Tombol tampilkan/sembunyikan kata sandi
     if (tombolMata) {
         tombolMata.addEventListener("click", function () {
             if (inputSandi.type === "password") {
@@ -20,7 +19,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Fungsi klik Lupa Password
     if (linkLupaSandi) {
         linkLupaSandi.addEventListener("click", function (event) {
             event.preventDefault();
@@ -28,7 +26,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Fungsi saat tombol "Masuk Ke Dashboard" ditekan
     if (formLogin) {
         formLogin.addEventListener("submit", function (event) {
             event.preventDefault();
@@ -39,8 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (email === "" || sandi === "") {
                 alert("Email dan Kata Sandi tidak boleh kosong!");
             } else {
-                // Langsung diarahkan ke halaman Dashboard tanpa pop-up alert
-                window.location.href = ../Dashboard/Index.html";
+                window.location.href = "PJBL/ADMIN/Dashboard/Index.html";
             }
         });
     }
