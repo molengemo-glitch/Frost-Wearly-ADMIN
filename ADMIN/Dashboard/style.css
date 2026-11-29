@@ -1,0 +1,841 @@
+/* ==================== RESET & FONT DASAR ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+/* ==================== LAYOUT UTAMA & SIDEBAR ==================== */
+.wadah-utama {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.brand-sidebar {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.kotak-logo-sidebar {
+    width: 130px;
+    height: 50px;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.kotak-logo-sidebar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.teks-brand-sidebar p {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.3px;
+    margin-top: 2px;
+}
+
+.menu-navigasi {
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tombol-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.tombol-menu:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.tombol-menu.aktif {
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+/* Sidebar Bawah (Profil & Logout) */
+.sidebar-bawah {
+    padding: 16px 20px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profil-admin {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.foto-profil {
+    width: 36px;
+    height: 36px;
+    background-color: #0284c7;
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.profil-admin h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.profil-admin p {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.tombol-keluar {
+    background: transparent;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tombol-keluar:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+/* ==================== KONTEN UTAMA ==================== */
+.konten-utama {
+    margin-left: 260px;
+    flex: 1;
+    padding: 32px;
+}
+
+.bagian-halaman {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sembunyi {
+    display: none !important;
+}
+
+.header-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-atas h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.aksi-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.kotak-cari-atas {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 8px;
+    width: 260px;
+}
+
+.kotak-cari-atas input {
+    border: none;
+    outline: none;
+    font-size: 12px;
+    width: 100%;
+}
+
+.badge-sesi {
+    background-color: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.kotak-anotasi {
+    background-color: #f0f9ff;
+    border: 1px solid #bae6fd;
+    color: #0369a1;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ==================== DASHBOARD STATISTIK ==================== */
+.grid-kartu-statistik {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.kartu-stat {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kepala-kartu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.kartu-stat h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.kartu-stat p {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.grid-dashboard-bawah {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.panel-besar {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.kepala-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.kepala-panel h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.teks-periode {
+    font-size: 11px;
+    color: #64748b;
+    background-color: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/* ==================== DIAGRAM GARIS GRAFIK ==================== */
+.grup-tombol-filter {
+    display: flex;
+    gap: 6px;
+    background-color: #f1f5f9;
+    padding: 3px;
+    border-radius: 8px;
+}
+
+.tombol-filter-grafik {
+    background: transparent;
+    border: none;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tombol-filter-grafik.aktif {
+    background-color: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.sub-teks-grafik {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 14px;
+}
+
+.wadah-diagram-garis {
+    width: 100%;
+    height: 180px;
+    position: relative;
+}
+
+.svg-diagram {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.titik-titik-grafik {
+    fill: #0284c7;
+    stroke: #ffffff;
+    stroke-width: 2;
+    cursor: pointer;
+    transition: r 0.2s;
+}
+
+.titik-titik-grafik:hover {
+    r: 6;
+    fill: #0f172a;
+}
+
+.label-sumbu-x {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 10px;
+    padding: 0 10px;
+}
+
+/* Mini Pesanan di Dashboard */
+.daftar-pesanan-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.item-mini {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.baris-mini-atas {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.baris-mini-atas strong {
+    color: #0f172a;
+}
+
+.baris-mini-atas span {
+    color: #d97706;
+    font-weight: 600;
+}
+
+.item-mini p {
+    font-size: 11px;
+    color: #64748b;
+}
+
+/* ==================== TABEL & KONTROL DENGAN HOVER HISTORI ==================== */
+.bar-kontrol {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.kiri-kontrol {
+    display: flex;
+    gap: 12px;
+}
+
+.kotak-cari-tabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 8px 14px;
+    border-radius: 8px;
+    width: 280px;
+}
+
+.kotak-cari-tabel input {
+    border: none;
+    outline: none;
+    font-size: 12px;
+    width: 100%;
+}
+
+.dropdown-filter {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #0f172a;
+    outline: none;
+    cursor: pointer;
+}
+
+.tombol-utama-gelap {
+    background-color: #0f172a;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.tombol-utama-gelap:hover {
+    background-color: #1e293b;
+}
+
+/* Kotak Tabel & Efek Hover Baris */
+.kotak-tabel {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr.baris-data {
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+tr.baris-data:hover {
+    background-color: #f1f5f9;
+}
+
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1e293b;
+    vertical-align: middle;
+}
+
+tr.baris-data:last-child td {
+    border-bottom: none;
+}
+
+/* Kotak Tooltip Histori saat Hover */
+.tooltip-histori {
+    visibility: hidden;
+    position: absolute;
+    left: 40px;
+    bottom: 110%;
+    background-color: #0f172a;
+    color: #ffffff;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    z-index: 50;
+    width: 260px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+tr.baris-data:hover .tooltip-histori {
+    visibility: visible;
+    opacity: 1;
+}
+
+.tooltip-histori strong {
+    display: block;
+    color: #38bdf8;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 3px;
+}
+
+.rata-kanan {
+    text-align: right;
+}
+
+.sub-teks {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.kotak-foto-tabel {
+    width: 44px;
+    height: 44px;
+    background-color: #f1f5f9;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    overflow: hidden;
+}
+
+.kotak-foto-tabel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge-status {
+    background-color: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.badge-role {
+    background-color: #f3e8ff;
+    color: #7c3aed;
+    border: 1px solid #e9d5ff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.sel-status {
+    color: #16a34a;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.status-mati {
+    color: #dc2626;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.tombol-kecil {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tombol-kecil:hover {
+    background-color: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+/* Tab Pesanan */
+.baris-tab-pesanan {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+}
+
+.tab-pesanan {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.tab-pesanan.aktif {
+    background-color: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+}
+
+.pil-angka {
+    background-color: #e2e8f0;
+    color: #475569;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+}
+
+.pil-angka.gelap {
+    background-color: #334155;
+    color: #ffffff;
+}
+
+/* Footer Tabel & Paginasi */
+.ruang-kosong-tabel {
+    flex: 1;
+}
+
+.footer-tabel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+}
+
+.kiri-footer-tabel {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.kanan-footer-tabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tombol-halaman {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #0f172a;
+    cursor: pointer;
+}
+
+.tombol-halaman:hover {
+    background-color: #f1f5f9;
+}
+
+.nomor-halaman-aktif {
+    background-color: #0f172a;
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ==================== MODAL POPUP ==================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(15, 23, 42, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal-kotak {
+    background-color: #ffffff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.tombol-tutup-modal {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.form-grup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.form-grup label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.form-grup input,
+.form-grup select {
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+}
+
+.form-grup input:focus,
+.form-grup select:focus {
+    border-color: #0284c7;
+}
+
+.modal-aksi {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.tombol-putih-tepi {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tombol-putih-tepi:hover {
+    background-color: #f1f5f9;
+}
+
+/* Hasil Pencarian Global di Dashboard */
+.kotak-hasil-pencarian {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.kotak-hasil-pencarian h3 {
+    font-size: 14px;
+    color: #0f172a;
+    font-weight: 700;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 6px;
+}
+
+.item-hasil-cari {
+    padding: 8px 12px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #1e293b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

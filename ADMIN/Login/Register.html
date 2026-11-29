@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun Admin - Frost Wearly</title>
+    <link rel="stylesheet" href="Login.css">
+    <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
+</head>
+<body>
+
+    <div class="kotak-login">
+        <div class="baris-atas">
+            <div class="kotak-logo">
+                <img src="img/Logo-removebg-preview.png" alt="Logo Frost Wearly">
+            </div>
+            <span class="badge-portal">ADMIN PORTAL v1.0</span>
+        </div>
+
+        <div class="teks-brand">
+            <p>Sistem E-Commerce & Portal Administrasi</p>
+        </div>
+
+        <div class="judul-form">
+            <h1>Daftar Akun Baru</h1>
+            <p>Buat kredensial akses internal pengelola toko.</p>
+        </div>
+
+        <form id="formRegister">
+            <div class="grup-input">
+                <label for="namaLengkap">Nama Lengkap</label>
+                <input type="text" id="namaLengkap" placeholder="Contoh: Admin Leo" required>
+            </div>
+
+            <div class="grup-input">
+                <label for="emailDaftar">Email Admin / Staff ID</label>
+                <input type="email" id="emailDaftar" placeholder="Contoh: admin@frostwearly.com" required>
+            </div>
+
+            <div class="grup-input">
+                <label for="sandiDaftar">Kata Sandi Baru</label>
+                <div class="bungkus-sandi">
+                    <input type="password" id="sandiDaftar" placeholder="••••••••••••••" required>
+                    <button type="button" id="tombolMataDaftar" class="tombol-mata" title="Lihat Sandi">
+                        <span class="iconify" data-icon="mdi:eye" data-width="20"></span>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="tombol-masuk">Daftar Sekarang</button>
+        </form>
+
+        <div class="tautan-daftar-admin" style="text-align: center; margin-top: 18px; font-size: 13px; color: #64748b;">
+            <p>Sudah punya akun? <a href="Login.html" style="color: #0ea5e9; text-decoration: none; font-weight: bold;">Masuk di sini</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const formRegister = document.getElementById("formRegister");
+            const inputSandiDaftar = document.getElementById("sandiDaftar");
+            const tombolMataDaftar = document.getElementById("tombolMataDaftar");
+
+            if (tombolMataDaftar) {
+                tombolMataDaftar.addEventListener("click", function () {
+                    if (inputSandiDaftar.type === "password") {
+                        inputSandiDaftar.type = "text";
+                        tombolMataDaftar.innerHTML = '<span class="iconify" data-icon="mdi:eye-off" data-width="20"></span>';
+                        tombolMataDaftar.title = "Sembunyikan Sandi";
+                    } else {
+                        inputSandiDaftar.type = "password";
+                        tombolMataDaftar.innerHTML = '<span class="iconify" data-icon="mdi:eye" data-width="20"></span>';
+                        tombolMataDaftar.title = "Lihat Sandi";
+                    }
+                });
+            }
+
+            if (formRegister) {
+                formRegister.addEventListener("submit", function (event) {
+                    event.preventDefault();
+                    const nama = document.getElementById("namaLengkap").value.trim();
+                    //alert("Pendaftaran berhasil, " + nama + "! Silakan masuk menggunakan akun baru Anda.");
+                    window.location.href = "Login.html";
+                });
+            }
+        });
+    </script>
+</body>
+</html>

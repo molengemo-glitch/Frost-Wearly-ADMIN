@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Frost Wearly</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Iconify Library -->
+    <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
+</head>
+<body>
+
+    <div class="wadah-utama">
+        <!-- ==================== SIDEBAR GLOBAL ==================== -->
+        <aside class="sidebar">
+            <div>
+                <div class="brand-sidebar">
+                    <div class="kotak-logo-sidebar">
+                        <img src="../Login/img/Logo-removebg-preview.png" alt="Logo Frost Wearly">
+                    </div>
+                    <div class="teks-brand-sidebar">
+                        <p>Sistem E-Commerce</p>
+                    </div>
+                </div>
+
+                <nav class="menu-navigasi">
+                    <button type="button" class="tombol-menu aktif" data-target="halaman-utama" onclick="bukaHalaman('halaman-utama')">
+                        <span class="iconify" data-icon="mdi:view-dashboard" data-width="20"></span>
+                        Dashboard Utama
+                    </button>
+                    <button type="button" class="tombol-menu" data-target="halaman-produk" onclick="bukaHalaman('halaman-produk')">
+                        <span class="iconify" data-icon="mdi:tag-multiple" data-width="20"></span>
+                        Kelola Data Produk
+                    </button>
+                    <button type="button" class="tombol-menu" data-target="halaman-pesanan" onclick="bukaHalaman('halaman-pesanan')">
+                        <span class="iconify" data-icon="mdi:shopping" data-width="20"></span>
+                        Kelola Pesanan Masuk
+                    </button>
+                    <button type="button" class="tombol-menu" data-target="halaman-pengguna" onclick="bukaHalaman('halaman-pengguna')">
+                        <span class="iconify" data-icon="mdi:account-group" data-width="20"></span>
+                        Kelola Data Pengguna
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Keterangan Akun di Pojok Kiri Bawah -->
+            <div class="sidebar-bawah">
+                <div class="profil-admin">
+                    <div class="foto-profil">L</div>
+                    <div>
+                        <h4 id="subProfilSidebar">Leo</h4>
+                        <p>Super Admin</p>
+                    </div>
+                </div>
+                <button type="button" id="tombolKeluar" class="tombol-keluar" title="Keluar">
+                    <span class="iconify" data-icon="mdi:logout" data-width="18"></span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ==================== KONTEN UTAMA ==================== -->
+        <main class="konten-utama">
+
+            <!-- 1. HALAMAN DASHBOARD UTAMA -->
+            <section id="halaman-utama" class="bagian-halaman">
+                <div class="header-atas">
+                    <h1>Dashboard Ringkasan</h1>
+                    <div class="aksi-header">
+                        <div class="kotak-cari-atas">
+                            <span class="iconify" data-icon="mdi:magnify" data-width="18"></span>
+                            <input type="text" id="inputCariGlobal" placeholder="Cari menu, statistik, pesanan...">
+                        </div>
+                        <div class="badge-sesi">Sesi Aktif</div>
+                    </div>
+                </div>
+
+                <!-- Wadah Hasil Pencarian Global -->
+                <div id="hasilPencarianGlobal" class="kotak-hasil-pencarian sembunyi">
+                    <h3>Hasil Pencarian</h3>
+                    <div id="daftarHasilPencarian" style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;"></div>
+                </div>
+
+                <div class="kotak-anotasi">
+                    <span class="iconify" data-icon="mdi:information" data-width="20"></span>
+                    <span>[Anotasi Admin] Halaman utama admin yang merangkum kesehatan toko baju, grafik penjualan, jumlah produk aktif, pesanan masuk, dan total pembeli terdaftar.</span>
+                </div>
+
+                <div class="grid-kartu-statistik">
+                    <div class="kartu-stat">
+                        <div class="kepala-kartu">
+                            <span>Total Pendapatan</span>
+                            <span class="iconify" data-icon="mdi:wallet" data-width="20" style="color: #0284c7;"></span>
+                        </div>
+                        <h3>Rp 124.500.000</h3>
+                        <p>+12.4% bulan ini</p>
+                    </div>
+                    <div class="kartu-stat">
+                        <div class="kepala-kartu">
+                            <span>Produk Aktif</span>
+                            <span class="iconify" data-icon="mdi:tshirt-crew" data-width="20" style="color: #16a34a;"></span>
+                        </div>
+                        <h3>324 Items</h3>
+                        <p>Kategori: Kaos, Kemeja, Celana</p>
+                    </div>
+                    <div class="kartu-stat">
+                        <div class="kepala-kartu">
+                            <span>Pesanan Masuk Baru</span>
+                            <span class="iconify" data-icon="mdi:cart-outline" data-width="20" style="color: #d97706;"></span>
+                        </div>
+                        <h3>48 Pesanan</h3>
+                        <p>Perlu konfirmasi pembayaran</p>
+                    </div>
+                    <div class="kartu-stat">
+                        <div class="kepala-kartu">
+                            <span>Member / Pengguna</span>
+                            <span class="iconify" data-icon="mdi:account-multiple" data-width="20" style="color: #7c3aed;"></span>
+                        </div>
+                        <h3>1,205 Terdaftar</h3>
+                        <p>89 pengguna aktif hari ini</p>
+                    </div>
+                </div>
+
+                <div class="grid-dashboard-bawah">
+                    <!-- Grafik Tren Penjualan -->
+                    <div class="panel-besar">
+                        <div class="kepala-panel">
+                            <h3>Grafik Tren Penjualan Frost Wearly</h3>
+                            <div class="grup-tombol-filter">
+                                <button type="button" class="tombol-filter-grafik aktif" onclick="gantiFilterGrafik('mingguan', this)">Mingguan</button>
+                                <button type="button" class="tombol-filter-grafik" onclick="gantiFilterGrafik('bulanan', this)">Bulanan</button>
+                                <button type="button" class="tombol-filter-grafik" onclick="gantiFilterGrafik('tahunan', this)">Tahunan</button>
+                            </div>
+                        </div>
+                        <div class="sub-teks-grafik" id="infoLabelGrafik">Menampilkan data penjualan 7 hari terakhir (Oktober 2026)</div>
+                        
+                        <div class="wadah-diagram-garis">
+                            <svg class="svg-diagram" viewBox="0 0 600 220" preserveAspectRatio="none" id="svgDiagramPenjualan">
+                                <line x1="0" y1="20" x2="600" y2="20" stroke="#f1f5f9" stroke-width="1" />
+                                <line x1="0" y1="70" x2="600" y2="70" stroke="#f1f5f9" stroke-width="1" />
+                                <line x1="0" y1="120" x2="600" y2="120" stroke="#f1f5f9" stroke-width="1" />
+                                <line x1="0" y1="170" x2="600" y2="170" stroke="#f1f5f9" stroke-width="1" />
+                                <path id="jalurGaris" d="" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+                                <g id="titikKoordinatGrafik"></g>
+                            </svg>
+                        </div>
+                        <div class="label-sumbu-x" id="labelSumbuX"></div>
+                    </div>
+
+                    <div class="panel-besar">
+                        <div class="kepala-panel">
+                            <h3>Pesanan Terbaru</h3>
+                            <span class="teks-periode">Validasi</span>
+                        </div>
+                        <div class="daftar-pesanan-mini">
+                            <div class="item-mini">
+                                <div class="baris-mini-atas">
+                                    <strong>#ORD-9912</strong>
+                                    <span>Menunggu Bukti</span>
+                                </div>
+                                <p>Kemeja Flanel Slim Fit (Ukuran L)</p>
+                            </div>
+                            <div class="item-mini">
+                                <div class="baris-mini-atas">
+                                    <strong>#ORD-9911</strong>
+                                    <span style="color: #16a34a;">Sudah Bayar</span>
+                                </div>
+                                <p>Kaos Polos Cotton Combed 30s</p>
+                            </div>
+                            <div class="item-mini">
+                                <div class="baris-mini-atas">
+                                    <strong>#ORD-9910</strong>
+                                    <span>Menunggu Bukti</span>
+                                </div>
+                                <p>Celana Chino Stretch Black</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. HALAMAN KELOLA DATA PRODUK -->
+            <section id="halaman-produk" class="bagian-halaman sembunyi">
+                <div class="header-atas">
+                    <h1>Kelola Data Produk</h1>
+                    <button type="button" class="tombol-utama-gelap">+ Tambah Produk Baru</button>
+                </div>
+
+                <div class="bar-kontrol">
+                    <div class="kiri-kontrol">
+                        <div class="kotak-cari-tabel">
+                            <span class="iconify" data-icon="mdi:magnify" data-width="18"></span>
+                            <input type="text" placeholder="Cari nama produk...">
+                        </div>
+                        <select class="dropdown-filter" id="filterKategoriProduk">
+                            <option>Semua Kategori</option>
+                            <option>Kaos</option>
+                            <option>Kemeja</option>
+                            <option>Celana</option>
+                            <option>Jaket</option>
+                            <option>Hoodie</option>
+                        </select>
+                        <select class="dropdown-filter" id="filterWaktuProduk">
+                            <option value="semua">Semua Waktu</option>
+                            <option value="hari">Hari Ini</option>
+                            <option value="minggu">Mingguan</option>
+                            <option value="bulan">Bulanan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="kotak-tabel">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">No</th>
+                                <th style="width: 70px;">Foto</th>
+                                <th>Nama Produk</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Stok</th>
+                                <th>Status</th>
+                                <th class="rata-kanan">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelProdukBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="ruang-kosong-tabel"></div>
+
+                <div class="footer-tabel">
+                    <div class="kiri-footer-tabel">
+                        <span id="infoPaginationProduk">Menampilkan data produk</span>
+                    </div>
+                    <div class="kanan-footer-tabel">
+                        <button type="button" class="tombol-halaman" onclick="halamanSebelumnyaProduk()">‹ Sebelumnya</button>
+                        <span class="nomor-halaman-aktif" id="teksHalamanProduk">1</span>
+                        <button type="button" class="tombol-halaman" onclick="halamanBerikutnyaProduk()">Selanjutnya ›</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. HALAMAN KELOLA PESANAN MASUK -->
+            <section id="halaman-pesanan" class="bagian-halaman sembunyi">
+                <div class="header-atas">
+                    <h1>Kelola Pesanan Masuk</h1>
+                    <select class="dropdown-filter" id="filterWaktuPesanan" style="padding: 6px 12px;">
+                        <option value="semua">Semua Waktu</option>
+                        <option value="hari">Hari Ini</option>
+                        <option value="minggu">Mingguan</option>
+                        <option value="bulan">Bulanan</option>
+                    </select>
+                </div>
+
+                <div class="baris-tab-pesanan">
+                    <button type="button" class="tab-pesanan aktif">Semua Pesanan <span class="pil-angka gelap" id="badgePesananSemua">0</span></button>
+                    <button type="button" class="tab-pesanan">Disortir <span class="pil-angka" id="badgePesananDisortir">0</span></button>
+                    <button type="button" class="tab-pesanan">Dikemas <span class="pil-angka" id="badgePesananDikemas">0</span></button>
+                    <button type="button" class="tab-pesanan">Dikirim <span class="pil-angka" id="badgePesananDikirim">0</span></button>
+                    <button type="button" class="tab-pesanan">Selesai <span class="pil-angka" id="badgePesananSelesai">0</span></button>
+                </div>
+
+                <div class="kotak-tabel">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">No</th>
+                                <th style="width: 70px;">Foto</th>
+                                <th>ID Pesanan</th>
+                                <th>Nama Pemesan</th>
+                                <th>Produk</th>
+                                <th>Total Harga</th>
+                                <th>Status</th>
+                                <th class="rata-kanan">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelPesananBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="ruang-kosong-tabel"></div>
+
+                <div class="footer-tabel">
+                    <div class="kiri-footer-tabel">
+                        <span id="infoPaginationPesanan">Menampilkan data pesanan</span>
+                    </div>
+                    <div class="kanan-footer-tabel">
+                        <button type="button" class="tombol-halaman" onclick="halamanSebelumnyaPesanan()">‹ Sebelumnya</button>
+                        <span class="nomor-halaman-aktif" id="teksHalamanPesanan">1</span>
+                        <button type="button" class="tombol-halaman" onclick="halamanBerikutnyaPesanan()">Selanjutnya ›</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. HALAMAN KELOLA DATA PENGGUNA -->
+            <section id="halaman-pengguna" class="bagian-halaman sembunyi">
+                <div class="header-atas">
+                    <h1>Kelola Data Pengguna</h1>
+                    <div style="display: flex; gap: 10px;">
+                        <select class="dropdown-filter" id="filterWaktuPengguna" style="padding: 6px 12px;">
+                            <option value="semua">Semua Waktu</option>
+                            <option value="hari">Hari Ini</option>
+                            <option value="minggu">Mingguan</option>
+                            <option value="bulan">Bulanan</option>
+                        </select>
+                        <button type="button" class="tombol-utama-gelap">+ Tambah Akun Admin</button>
+                    </div>
+                </div>
+
+                <div class="bar-kontrol">
+                    <div class="kiri-kontrol">
+                        <div class="kotak-cari-tabel">
+                            <span class="iconify" data-icon="mdi:magnify" data-width="18"></span>
+                            <input type="text" placeholder="Cari nama atau email pengguna...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kotak-tabel">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">No</th>
+                                <th>ID User</th>
+                                <th>Nama & Email</th>
+                                <th>Peran</th>
+                                <th>Status Akun</th>
+                                <th class="rata-kanan">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelPenggunaBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="ruang-kosong-tabel"></div>
+
+                <div class="footer-tabel">
+                    <div class="kiri-footer-tabel">
+                        <span id="infoPaginationPengguna">Menampilkan data pengguna</span>
+                    </div>
+                    <div class="kanan-footer-tabel">
+                        <button type="button" class="tombol-halaman" onclick="halamanSebelumnyaPengguna()">‹ Sebelumnya</button>
+                        <span class="nomor-halaman-aktif" id="teksHalamanPengguna">1</span>
+                        <button type="button" class="tombol-halaman" onclick="halamanBerikutnyaPengguna()">Selanjutnya ›</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ==================== MODAL POPUP ==================== -->
+    <div id="modalTambahAdmin" class="modal-overlay sembunyi">
+        <div class="modal-kotak">
+            <div class="modal-header">
+                <h3>Tambah Akun Admin Baru</h3>
+                <button type="button" class="tombol-tutup-modal" id="tutupModalBtn">&times;</button>
+            </div>
+            <form id="formTambahAdmin">
+                <div class="form-grup">
+                    <label>Nama Lengkap / Staff ID</label>
+                    <input type="text" id="inputNamaAdmin" placeholder="Contoh: Rian Hidayat" required>
+                </div>
+                <div class="form-grup">
+                    <label>Email Akses</label>
+                    <input type="email" id="inputEmailAdmin" placeholder="Contoh: rian@toko.com" required>
+                </div>
+                <div class="form-grup">
+                    <label>Peran / Role</label>
+                    <select id="inputPeranAdmin" class="dropdown-filter" style="width: 100%;">
+                        <option value="Admin Toko">Admin Toko</option>
+                        <option value="Asisten">Asisten</option>
+                        <option value="Super Admin">Super Admin</option>
+                    </select>
+                </div>
+                <div class="modal-aksi">
+                    <button type="button" class="tombol-putih-tepi" id="batalModalBtn">Batal</button>
+                    <button type="submit" class="tombol-utama-gelap">Simpan Akun</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalDetailPesanan" class="modal-overlay sembunyi">
+        <div class="modal-kotak" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3 id="detailIdPesanan">Rincian Pesanan</h3>
+                <button type="button" class="tombol-tutup-modal" id="tutupModalDetailBtn">&times;</button>
+            </div>
+            <div style="font-size: 13px; color: #1e293b; display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+                    <span style="color: #64748b; width: 140px;">Nama Pemesan:</span>
+                    <strong id="detailNamaPemesan">-</strong>
+                </div>
+                <div style="display: flex; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+                    <span style="color: #64748b; width: 140px;">Produk Dibeli:</span>
+                    <span id="detailProdukPesanan" style="font-weight: 600;">-</span>
+                </div>
+                <div style="display: flex; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+                    <span style="color: #64748b; width: 140px;">Total Harga:</span>
+                    <span id="detailTotalHarga" style="color: #0284c7; font-weight: 700;">-</span>
+                </div>
+                <div style="display: flex; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+                    <span style="color: #64748b; width: 140px;">Status Pesanan:</span>
+                    <span id="detailStatusPesanan" class="badge-status">-</span>
+                </div>
+                <div style="display: flex; padding-bottom: 4px;">
+                    <span style="color: #64748b; width: 140px;">Metode Kirim:</span>
+                    <span>Kurir Reguler (JNE / SiCepat)</span>
+                </div>
+            </div>
+            <div class="modal-aksi" style="margin-top: 20px;">
+                <button type="button" class="tombol-utama-gelap" id="tutupDetailBtn">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Edit Produk (Dengan Input File Foto) -->
+    <div id="modalEditProduk" class="modal-overlay sembunyi">
+        <div class="modal-kotak">
+            <div class="modal-header">
+                <h3>Edit Data Produk</h3>
+                <button type="button" class="tombol-tutup-modal" id="tutupModalEditBtn">&times;</button>
+            </div>
+            <form id="formEditProduk">
+                <input type="hidden" id="editIndexProduk">
+                <div class="form-grup">
+                    <label>Nama Produk</label>
+                    <input type="text" id="editNamaProduk" required>
+                </div>
+                <div class="form-grup">
+                    <label>Kategori</label>
+                    <select id="editKategoriProduk" class="dropdown-filter" style="width: 100%;">
+                        <option value="Kaos">Kaos</option>
+                        <option value="Kemeja">Kemeja</option>
+                        <option value="Celana">Celana</option>
+                        <option value="Jaket">Jaket</option>
+                        <option value="Hoodie">Hoodie</option>
+                    </select>
+                </div>
+                <div class="form-grup">
+                    <label>Harga (Rp)</label>
+                    <input type="text" id="editHargaProduk" required>
+                </div>
+                <div class="form-grup">
+                    <label>Stok (Pcs)</label>
+                    <input type="number" id="editStokProduk" required>
+                </div>
+                <div class="form-grup">
+                    <label>Ganti Foto Produk</label>
+                    <input type="file" id="editFotoProduk" accept="image/*">
+                </div>
+                <div class="modal-aksi">
+                    <button type="button" class="tombol-putih-tepi" id="batalEditBtn">Batal</button>
+                    <button type="submit" class="tombol-utama-gelap">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Produk Baru (Dengan Input File Foto) -->
+    <div id="modalTambahProduk" class="modal-overlay sembunyi">
+        <div class="modal-kotak">
+            <div class="modal-header">
+                <h3>Tambah Produk Baru</h3>
+                <button type="button" class="tombol-tutup-modal" id="tutupModalProdukBtn">&times;</button>
+            </div>
+            <form id="formTambahProduk">
+                <div class="form-grup">
+                    <label>Nama Produk</label>
+                    <input type="text" id="inputNamaProduk" placeholder="Contoh: Kemeja Oxford Casual" required>
+                </div>
+                <div class="form-grup">
+                    <label>Kategori</label>
+                    <select id="inputKategoriProduk" class="dropdown-filter" style="width: 100%;">
+                        <option value="Kaos">Kaos</option>
+                        <option value="Kemeja">Kemeja</option>
+                        <option value="Celana">Celana</option>
+                        <option value="Jaket">Jaket</option>
+                        <option value="Hoodie">Hoodie</option>
+                    </select>
+                </div>
+                <div class="form-grup">
+                    <label>Harga (Rp)</label>
+                    <input type="text" id="inputHargaProduk" placeholder="Contoh: Rp 150.000" required>
+                </div>
+                <div class="form-grup">
+                    <label>Stok (Pcs)</label>
+                    <input type="number" id="inputStokProduk" placeholder="Contoh: 25" required>
+                </div>
+                <div class="form-grup">
+                    <label>Upload Foto Produk</label>
+                    <input type="file" id="inputFotoProduk" accept="image/*">
+                </div>
+                <div class="modal-aksi">
+                    <button type="button" class="tombol-putih-tepi" id="batalProdukBtn">Batal</button>
+                    <button type="submit" class="tombol-utama-gelap">Simpan Produk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
