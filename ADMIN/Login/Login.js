@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 alert("Email dan Kata Sandi tidak boleh kosong!");
             } else {
                 // Langsung diarahkan ke halaman Dashboard tanpa pop-up alert
-                window.location.href = "../Dashboard/index.html";
+                window.location.href = "/PJBL/ADMIN/Dashboard/Index.html";
             }
         });
     }
