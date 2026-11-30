@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (email === "" || sandi === "") {
                 alert("Email dan Kata Sandi tidak boleh kosong!");
             } else {
-             window.location.href = "/Frost-Wearly-ADMIN/ADMIN/Dashboard/Index.html";
+                window.location.href = "/Frost-Wearly-ADMIN/ADMIN/Dashboard/Index.html";
             }
         });
     }
