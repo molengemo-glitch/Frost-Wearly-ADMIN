@@ -30,6 +30,14 @@
       letter-spacing: 0.4px;
       color: rgba(15, 37, 55, 0.75);
       margin-bottom: 18px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .frame-badge {
@@ -38,6 +46,22 @@
       padding: 4px 10px;
       border-radius: 6px;
       font-weight: 600;
+    }
+
+    .btn-logout-top {
+      background: rgba(15, 37, 55, 0.85);
+      color: #FFFFFF;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-logout-top:hover {
+      background: #0F2537;
     }
 
     .auth-wrapper {
@@ -298,7 +322,10 @@
 
   <div class="topbar-frame">
     <span>FROST WEARLY</span>
-    <span class="frame-badge">Desktop (1440px)</span>
+    <div class="topbar-actions">
+      <button type="button" id="btn-logout-sesi" class="btn-logout-top hidden" onclick="handleLogout()">Keluar / Reset Sesi</button>
+      <span class="frame-badge">Desktop (1440px)</span>
+    </div>
   </div>
 
   <div class="auth-wrapper">
@@ -449,8 +476,30 @@
   </div>
 
   <script>
-    if (localStorage.getItem("statusLoginFrost") === "true") {
+    const params = new URLSearchParams(window.location.search);
+    const skipRedirect = params.get("logout") === "1" || sessionStorage.getItem("skipAutoRedirectFrost") === "true";
+
+    if (skipRedirect) {
+      localStorage.removeItem("statusLoginFrost");
+      sessionStorage.removeItem("skipAutoRedirectFrost");
+    }
+
+    const sedangLogin = localStorage.getItem("statusLoginFrost") === "true";
+    const btnLogoutTop = document.getElementById("btn-logout-sesi");
+
+    if (sedangLogin && !skipRedirect) {
       window.location.href = "member/beranda.html";
+    } else if (sedangLogin && btnLogoutTop) {
+      btnLogoutTop.classList.remove("hidden");
+    }
+
+    function handleLogout() {
+      localStorage.removeItem("statusLoginFrost");
+      sessionStorage.removeItem("skipAutoRedirectFrost");
+      if (btnLogoutTop) {
+        btnLogoutTop.classList.add("hidden");
+      }
+      showAlert("Anda telah keluar / mereset sesi login.", "success");
     }
 
     function showAlert(msg, type) {
