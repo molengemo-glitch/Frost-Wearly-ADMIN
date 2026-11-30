@@ -428,7 +428,7 @@
 
   <script>
     if (localStorage.getItem("statusLoginFrost") !== "true") {
-      window.location.href = "index.html";
+      window.location.href = "../index.html";
     }
   </script>
 
@@ -677,7 +677,7 @@
 
     function logoutFrostWearly() {
       localStorage.removeItem("statusLoginFrost");
-      window.location.href = "index.html";
+      window.location.href = "../index.html?logout=1";
     }
 
     renderProfil();
